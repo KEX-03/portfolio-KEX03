@@ -1,4 +1,4 @@
-import { Calculator, ChartPie, Flower2, Landmark, Languages, ListChecks, Receipt, type LucideIcon } from "lucide-react";
+import { Calculator, ChartPie, Dumbbell, Flower2, Landmark, Languages, ListChecks, Receipt, type LucideIcon } from "lucide-react";
 
 export type ProjectItem = {
   title: string;
@@ -16,6 +16,18 @@ export type ProjectItem = {
 };
 
 export const PROJECTS: ProjectItem[] = [
+  {
+    title: "Kinetiq",
+    tagline: "A free, open-source gym app that works offline.",
+    description:
+      "Workout logging, a lock-screen rest timer, personal records with estimated-1RM charts, and body weight tracking. Offline-first on SQLite with sync-ready UUID/soft-delete schema and JSON backups. No account, no ads.",
+    category: "Health & Fitness",
+    status: ["Open source"],
+    stack: ["Expo", "React Native", "TypeScript", "SQLite", "Expo Router"],
+    repo: "https://github.com/KEX-03/kinetiq",
+    icon: Dumbbell,
+    tile: ["#ff453a", "#b3261e"],
+  },
   {
     title: "TaskFlow",
     tagline: "A MERN task manager built for first-time contributors.",
