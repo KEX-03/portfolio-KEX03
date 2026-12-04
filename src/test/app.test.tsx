@@ -2,7 +2,10 @@ import { render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { DesktopShell } from "@/App";
+import { JOURNAL_POSTS } from "@/data/journal";
 import { GitHubWidget } from "@/widgets/GitHubWidget";
+
+const escapeRegExp = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 function renderAt(path: string) {
   return render(
@@ -27,6 +30,13 @@ describe("routes", () => {
     expect(screen.getByRole("button", { name: "Open resume.pdf" })).toBeInTheDocument();
   });
 
+  it("shows the Journal widget with links to entries", async () => {
+    renderAt("/");
+    const widget = within(await screen.findByRole("article", { name: "Journal: latest entries" }));
+    expect(widget.getAllByRole("link")[0]).toHaveAttribute("href", `/journal/${JOURNAL_POSTS[0].slug}`);
+    expect(widget.getByRole("link", { name: /Open Journal/ })).toHaveAttribute("href", "/journal");
+  });
+
   it.each([
     ["/projects", "App Store"],
     ["/experience", "Calendar"],
@@ -38,8 +48,9 @@ describe("routes", () => {
   });
 
   it("opens a journal entry from its link", async () => {
-    renderAt("/journal/hello-journal");
-    expect(await screen.findByRole("heading", { level: 2, name: /Hello, journal/ })).toBeInTheDocument();
+    const [post] = JOURNAL_POSTS;
+    renderAt(`/journal/${post.slug}`);
+    expect(await screen.findByRole("heading", { level: 2, name: new RegExp(escapeRegExp(post.title)) })).toBeInTheDocument();
     // On phones, the window's back button returns to the entry list rather than the home screen.
     expect(screen.getByRole("button", { name: "Journal" })).toBeInTheDocument();
   });

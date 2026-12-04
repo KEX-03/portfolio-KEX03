@@ -551,6 +551,12 @@ button {
   align-content: start;
 }
 
+.widget-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
 .widget {
   background: var(--glass);
   backdrop-filter: blur(30px) saturate(180%);
@@ -2483,8 +2489,85 @@ button {
   max-width: 40ch;
 }
 
+/* Journal home-screen widget (reuses the GitHub widget's head, list and footer) */
+.journal-widget-icon {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+}
+
+.journal-widget-latest {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  margin: 0 -4px;
+  border-radius: 14px;
+  background: color-mix(in oklab, var(--text) 6%, transparent);
+  color: var(--text);
+  text-decoration: none;
+  transition: background 0.15s ease;
+}
+
+.journal-widget-latest:hover {
+  background: color-mix(in oklab, var(--text) 10%, transparent);
+}
+
+.journal-widget-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.journal-widget-title {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.journal-widget-summary {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--text-2);
+}
+
+.journal-widget-earlier {
+  margin: 14px 0 2px;
+  font-size: 10px;
+}
+
+.journal-widget-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: linear-gradient(160deg, #ffb26b, #ff5e8a);
+}
+
+.journal-widget-empty {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
 /* Journal on phones: Apple Journal-style card feed, and a full-screen reader. */
 @media (max-width: 768px) {
+  /* Home screen: after GitHub (3), and before Notes (also 4, but later in the DOM). */
+  .journal-widget {
+    order: 4;
+  }
+
   /* Phone windows are pinned full screen and scroll their body, so no inner scroll panes. */
   .window-journal .window-body {
     overflow-y: auto;
@@ -2707,7 +2790,8 @@ button {
     margin: 0 auto;
   }
 
-  .widget-col {
+  .widget-col,
+  .widget-pair {
     display: contents;
   }
 

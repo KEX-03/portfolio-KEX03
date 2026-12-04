@@ -39,7 +39,7 @@ async function fetchSnapshot(signal: AbortSignal): Promise<GitHubSnapshot> {
     repos: repos
       // The profile README repo isn't interesting activity.
       .filter((r) => r.name !== SITE.githubUser)
-      .slice(0, 4)
+      .slice(0, 3)
       .map((r) => ({ name: r.name, language: r.language, pushedAt: r.pushed_at, url: r.html_url, fork: r.fork })),
   };
 }
@@ -68,7 +68,7 @@ export function GitHubWidget() {
       </div>
 
       <ul className="gh-list">
-        {data.repos.map((r) => (
+        {data.repos.slice(0, 3).map((r) => (
           <li key={r.name}>
             <a href={r.url} target="_blank" rel="noopener noreferrer">
               <span className="gh-dot" style={{ background: (r.language && LANG_COLORS[r.language]) || "var(--muted)" }} aria-hidden="true" />
@@ -87,7 +87,7 @@ export function GitHubWidget() {
           <strong>{data.publicRepos}</strong> public repos
         </span>
         <span className="gh-foot-link">
-          github.com/{SITE.githubUser} <ArrowUpRight size={13} />
+          View all <ArrowUpRight size={13} />
         </span>
       </a>
     </article>

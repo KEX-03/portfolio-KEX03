@@ -4,6 +4,7 @@ import { AboutWidget } from "@/widgets/AboutWidget";
 import { DesktopFiles } from "@/widgets/DesktopFiles";
 import { GitHubWidget } from "@/widgets/GitHubWidget";
 import { HomeApps } from "@/widgets/HomeApps";
+import { JournalWidget } from "@/widgets/JournalWidget";
 import { ProfileWidget } from "@/widgets/ProfileWidget";
 import { NotesWidget } from "@/widgets/NotesWidget";
 
@@ -28,12 +29,16 @@ export function HomePage() {
       <div className="desktop-widgets">
         <div className="widget-col">
           <ProfileWidget />
-          <GitHubWidget />
+          <JournalWidget />
         </div>
         <HomeApps />
         <div className="widget-col">
           <AboutWidget />
-          <NotesWidget />
+          {/* Two small widgets side by side, so both columns end above the dock. */}
+          <div className="widget-pair">
+            <GitHubWidget />
+            <NotesWidget />
+          </div>
         </div>
       </div>
       <DesktopFiles constraintsRef={desktopRef} />

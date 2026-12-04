@@ -14,6 +14,48 @@ function readJournalFiles(): Record<string, string> {
   return files;
 }
 
+const INDEX_ID = "virtual:journal-index";
+const RESOLVED_INDEX_ID = `\0${INDEX_ID}`;
+
+/**
+ * `import posts from "virtual:journal-index"` gives every post's metadata (title, date,
+ * summary, mood, tags…) without its body. The home-screen widget uses it, so the home page
+ * never downloads full entries. Drafts are included only in `npm run dev`.
+ */
+export function journalIndex(): Plugin {
+  let dev = false;
+  return {
+    name: "journal-index",
+    configResolved(config) {
+      dev = config.command === "serve";
+    },
+    resolveId(id) {
+      return id === INDEX_ID ? RESOLVED_INDEX_ID : null;
+    },
+    load(id) {
+      if (id !== RESOLVED_INDEX_ID) return null;
+      const files = readJournalFiles();
+      for (const name of Object.keys(files)) this.addWatchFile(path.join(JOURNAL_DIR, name));
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
+      const index = buildPosts(files, { dev }).map(({ body, ...meta }) => meta);
+      return `export default ${JSON.stringify(index)};`;
+    },
+    configureServer(server) {
+      // Adding, editing or deleting an entry refreshes the widget during `npm run dev`.
+      const refresh = (file: string) => {
+        if (path.dirname(path.resolve(file)) !== JOURNAL_DIR || !file.endsWith(".md")) return;
+        const graph = server.environments.client.moduleGraph;
+        const mod = graph.getModuleById(RESOLVED_INDEX_ID);
+        if (mod) graph.invalidateModule(mod);
+        server.ws.send({ type: "full-reload" });
+      };
+      server.watcher.on("add", refresh);
+      server.watcher.on("change", refresh);
+      server.watcher.on("unlink", refresh);
+    },
+  };
+}
+
 function writePage(outDir: string, route: string, html: string) {
   const dir = path.join(outDir, route);
   mkdirSync(dir, { recursive: true });
