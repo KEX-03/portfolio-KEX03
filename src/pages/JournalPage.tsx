@@ -87,13 +87,18 @@ export function JournalPage() {
 
   useEffect(() => {
     if (post) document.title = `${post.title} · Journal · Vivek Sharma`;
-    if (readerRef.current) readerRef.current.scrollTop = 0;
+    // Desktop scrolls the reader pane; phones scroll the whole window body.
+    const reader = readerRef.current;
+    if (reader) reader.scrollTop = 0;
+    const body = reader?.closest(".window-body");
+    if (body) body.scrollTop = 0;
   }, [post]);
 
   return (
     <AppWindow
       title="Journal"
-      className="window-journal"
+      className={`window-journal${slug ? " is-reading" : ""}`}
+      back={slug ? { to: "/journal", label: "Journal" } : undefined}
       toolbar={
         tags.length > 1 ? (
           <div className="segmented" role="tablist" aria-label="Filter entries by tag">
@@ -113,8 +118,12 @@ export function JournalPage() {
           <p>Notes on what I&apos;m building, what breaks, and what I&apos;m learning along the way.</p>
         </div>
       ) : (
-        <div className="journal">
+        <div className={`journal${slug ? " has-post" : ""}`}>
           <aside className="journal-list" aria-label="Entries">
+            <header className="journal-head">
+              <p className="store-date">Notes to self, in public</p>
+              <h2>Journal</h2>
+            </header>
             <p className="journal-count">
               {list.length} {list.length === 1 ? "entry" : "entries"}
             </p>
@@ -125,6 +134,7 @@ export function JournalPage() {
                     to={`/journal/${p.slug}`}
                     className={({ isActive }) => `journal-item${isActive || (!slug && p === post) ? " is-selected" : ""}`}
                   >
+                    {p.cover ? <img className="journal-item-cover" src={p.cover} alt="" loading="lazy" decoding="async" /> : null}
                     <span className="journal-item-title">
                       {p.title}
                       {p.mood ? <span aria-hidden="true"> {p.mood}</span> : null}
@@ -133,6 +143,7 @@ export function JournalPage() {
                       <time dateTime={p.date}>{formatPostDate(p.date)}</time>
                       <span className="journal-item-summary">{p.summary}</span>
                     </span>
+                    <span className="journal-item-excerpt">{p.summary}</span>
                     {p.tags.length ? <span className="journal-item-tags">{p.tags.join(" · ")}</span> : null}
                   </NavLink>
                 </li>

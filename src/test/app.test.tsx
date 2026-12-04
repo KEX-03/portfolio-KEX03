@@ -40,6 +40,8 @@ describe("routes", () => {
   it("opens a journal entry from its link", async () => {
     renderAt("/journal/hello-journal");
     expect(await screen.findByRole("heading", { level: 2, name: /Hello, journal/ })).toBeInTheDocument();
+    // On phones, the window's back button returns to the entry list rather than the home screen.
+    expect(screen.getByRole("button", { name: "Journal" })).toBeInTheDocument();
   });
 
   it("shows a not-found message for an unknown journal entry", async () => {

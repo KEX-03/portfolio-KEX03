@@ -2187,6 +2187,13 @@ button {
   padding: 0;
 }
 
+/* Phone-only pieces of the list: large title, cover image, two-line excerpt. */
+.journal-head,
+.journal-item-cover,
+.journal-item-excerpt {
+  display: none;
+}
+
 .journal-count {
   margin: 4px 10px 8px;
   font-size: 11px;
@@ -2474,6 +2481,143 @@ button {
 .journal-empty p {
   margin: 0 0 8px;
   max-width: 40ch;
+}
+
+/* Journal on phones: Apple Journal-style card feed, and a full-screen reader. */
+@media (max-width: 768px) {
+  /* Phone windows are pinned full screen and scroll their body, so no inner scroll panes. */
+  .window-journal .window-body {
+    overflow-y: auto;
+  }
+
+  .window-journal .segmented {
+    max-width: 62vw;
+  }
+
+  .window-journal.is-reading .window-toolbar {
+    display: none;
+  }
+
+  .journal {
+    display: block;
+    height: auto;
+  }
+
+  .journal.has-post .journal-list,
+  .journal:not(.has-post) .journal-reader {
+    display: none;
+  }
+
+  .journal-list {
+    overflow: visible;
+    padding: 14px 16px 28px;
+    background: transparent;
+    border-right: 0;
+  }
+
+  .journal-head {
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .journal-head h2 {
+    margin: 2px 0 0;
+    font-size: 32px;
+    letter-spacing: -0.02em;
+  }
+
+  .journal-count {
+    margin: 0 0 14px;
+  }
+
+  .journal-list ul {
+    display: grid;
+    gap: 14px;
+  }
+
+  .journal-item {
+    gap: 6px;
+    padding: 16px;
+    border-radius: 18px;
+    background: var(--window-2);
+    box-shadow: 0 0 0 0.5px var(--line), 0 10px 24px -18px rgba(0, 0, 0, 0.6);
+    overflow: hidden;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.15s ease;
+  }
+
+  .journal-item:active {
+    transform: scale(0.98);
+  }
+
+  .journal-list li + li .journal-item::before {
+    display: none;
+  }
+
+  .journal-item:hover,
+  .journal-item.is-selected {
+    background: var(--window-2);
+  }
+
+  .journal-item-cover {
+    display: block;
+    width: calc(100% + 32px);
+    max-width: none;
+    aspect-ratio: 16 / 9;
+    margin: -16px -16px 6px;
+    object-fit: cover;
+    background: var(--window-3);
+  }
+
+  /* Date sits above the title, like Apple Journal; the one-line summary becomes a two-line excerpt. */
+  .journal-item-cover {
+    order: -2;
+  }
+
+  .journal-item-line {
+    order: -1;
+  }
+
+  .journal-item-summary {
+    display: none;
+  }
+
+  .journal-item-title {
+    font-size: 19px;
+    letter-spacing: -0.01em;
+  }
+
+  .journal-item-line {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+  }
+
+  .journal-item-excerpt {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+    font-size: 14.5px;
+    line-height: 1.45;
+    color: var(--text-2);
+  }
+
+  .journal-reader {
+    overflow: visible;
+    padding: 18px 18px 32px;
+  }
+
+  .journal-post-head h2 {
+    font-size: 26px;
+  }
+
+  .journal-prose {
+    font-size: 16.5px;
+  }
 }
 
 /* ============================================================

@@ -8,10 +8,14 @@ type AppWindowProps = {
   /** Extra controls rendered in the title bar, right of the title (tabs, toggles). */
   toolbar?: ReactNode;
   className?: string;
+  /** Where the phone back button goes. Defaults to the home screen. */
+  back?: { to: string; label: string };
   children: ReactNode;
 };
 
-export function AppWindow({ title, toolbar, className = "", children }: AppWindowProps) {
+const HOME_BACK = { to: "/", label: "Home" };
+
+export function AppWindow({ title, toolbar, className = "", back = HOME_BACK, children }: AppWindowProps) {
   const navigate = useNavigate();
   const reduce = useReducedMotion();
   const [maximized, setMaximized] = useState(false);
@@ -38,8 +42,8 @@ export function AppWindow({ title, toolbar, className = "", children }: AppWindo
           <button type="button" className="tl tl-min" aria-label="Minimize window" onClick={() => navigate("/")} />
           <button type="button" className="tl tl-max" aria-label={maximized ? "Restore window" : "Maximize window"} onClick={() => setMaximized((m) => !m)} />
         </div>
-        <button type="button" className="window-back" onClick={() => navigate("/")}>
-          <ChevronLeft size={18} strokeWidth={2.4} /> Home
+        <button type="button" className="window-back" onClick={() => navigate(back.to)}>
+          <ChevronLeft size={18} strokeWidth={2.4} /> {back.label}
         </button>
         <h1 className="window-title">{title}</h1>
         <div className="window-toolbar">{toolbar}</div>

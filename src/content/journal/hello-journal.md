@@ -4,6 +4,7 @@ date: 2026-12-04
 tags: [Ideas]
 summary: A sample entry that shows every Markdown element the Journal supports.
 mood: 👋
+cover: /journal/hello-journal.svg
 draft: true
 ---
 
