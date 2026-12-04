@@ -2,10 +2,10 @@ import { defineConfig } from 'vitest/config'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import path from 'path'
-import { journalDrafts } from './scripts/journal'
+import { journalDrafts, journalPages } from './scripts/journal'
 
 export default defineConfig({
-  plugins: [react(), tailwindcss(), journalDrafts()],
+  plugins: [react(), tailwindcss(), journalDrafts(), journalPages()],
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './src'),

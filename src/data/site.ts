@@ -1,5 +1,8 @@
+import { SITE_NAME, SITE_URL } from "@/lib/siteMeta";
+
 export const SITE = {
-  name: "Vivek Sharma",
+  name: SITE_NAME,
+  url: SITE_URL,
   short: "Vivek",
   title: "Software Engineer",
   email: "viveksharma03@yahoo.com",

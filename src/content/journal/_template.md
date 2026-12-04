@@ -15,8 +15,10 @@ summary: One sentence shown in the list and in link previews.
 mood: 🙂
 # Optional. One emoji for how you felt.
 
-# cover: /journal/my-image.webp
-# Optional. Put the image in public/journal/. Used on phone cards and link previews.
+# cover: /journal/my-image.jpg
+# Optional. Put the image in public/journal/ (anything there is public, even for drafts).
+# Shown on phone cards and as the link preview on LinkedIn/X/Slack. Use .jpg or .png,
+# ideally 1200x630: SVG covers fall back to the default preview image.
 
 draft: true
 # true = only visible in `npm run dev`. Set to false to publish.
