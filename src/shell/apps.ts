@@ -11,6 +11,7 @@ export const APP_ROUTES: AppRoute[] = [
   { path: "/projects", label: "Projects", appName: "App Store" },
   { path: "/experience", label: "Experience", appName: "Calendar" },
   { path: "/open-source", label: "Open Source", appName: "Terminal" },
+  { path: "/journal", label: "Journal", appName: "Journal" },
 ];
 
 export function appForPath(pathname: string): AppRoute {

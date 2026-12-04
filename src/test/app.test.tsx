@@ -31,9 +31,20 @@ describe("routes", () => {
     ["/projects", "App Store"],
     ["/experience", "Calendar"],
     ["/open-source", "Terminal — zsh"],
+    ["/journal", "Journal"],
   ])("renders %s as the %s window", async (path, title) => {
     renderAt(path);
     expect(await screen.findByRole("heading", { level: 1, name: title })).toBeInTheDocument();
+  });
+
+  it("opens a journal entry from its link", async () => {
+    renderAt("/journal/hello-journal");
+    expect(await screen.findByRole("heading", { level: 2, name: /Hello, journal/ })).toBeInTheDocument();
+  });
+
+  it("shows a not-found message for an unknown journal entry", async () => {
+    renderAt("/journal/nope");
+    expect(await screen.findByText("Couldn't find that entry")).toBeInTheDocument();
   });
 
   it("shows a Finder 404 for unknown paths", async () => {
@@ -50,6 +61,7 @@ describe("dock", () => {
     expect(dock.getByRole("link", { name: "Projects" })).toHaveAttribute("href", "/projects");
     expect(dock.getByRole("link", { name: "Experience" })).toHaveAttribute("href", "/experience");
     expect(dock.getByRole("link", { name: "Open Source" })).toHaveAttribute("href", "/open-source");
+    expect(dock.getByRole("link", { name: "Journal" })).toHaveAttribute("href", "/journal");
     expect(dock.getByRole("link", { name: "Mail" })).toHaveAttribute("href", "mailto:viveksharma03@yahoo.com");
   });
 });

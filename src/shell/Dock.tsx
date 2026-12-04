@@ -1,7 +1,7 @@
 import { useRef, type ReactNode } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform, type MotionValue } from "framer-motion";
-import { FileText, Mail, Smile, Store, Terminal } from "lucide-react";
+import { FileText, Mail, NotebookPen, Smile, Store, Terminal } from "lucide-react";
 import { SITE } from "@/data/site";
 import { useClock } from "@/hooks/useClock";
 
@@ -92,6 +92,9 @@ export function Dock() {
         </DockItem>
         <DockItem mouseX={mouseX} label="Open Source" tile="t-terminal" to="/open-source">
           <Terminal strokeWidth={2} />
+        </DockItem>
+        <DockItem mouseX={mouseX} label="Journal" tile="t-journal" to="/journal" desktopOnly>
+          <NotebookPen strokeWidth={1.8} />
         </DockItem>
         <li className="dock-sep" aria-hidden="true" />
         <DockItem mouseX={mouseX} label="Résumé" tile="t-resume" href={SITE.resume} external desktopOnly>
