@@ -14,6 +14,8 @@ export type JournalPost = {
   summary: string;
   mood?: string;
   cover?: string;
+  /** Optional http(s) link where the post is discussed, such as its LinkedIn post. */
+  discuss?: string;
   draft: boolean;
   body: string;
   readingMinutes: number;
@@ -110,6 +112,11 @@ export function buildPosts(files: Record<string, string>, { dev }: { dev: boolea
     if (!date || !DATE.test(date)) throw new Error(`Journal post "${path}" needs a date in YYYY-MM-DD format.`);
 
     const tags = Array.isArray(data.tags) ? data.tags : asString(data.tags) ? [asString(data.tags)!] : [];
+    const discuss = asString(data.discuss);
+    if (discuss && !/^https?:\/\//.test(discuss)) {
+      throw new Error(`Journal post "${path}" has a discuss link that isn't an http(s) URL.`);
+    }
+
     const words = body.split(/\s+/).filter(Boolean).length;
 
     posts.push({
@@ -120,6 +127,7 @@ export function buildPosts(files: Record<string, string>, { dev }: { dev: boolea
       summary: asString(data.summary) ?? firstParagraph(body),
       mood: asString(data.mood),
       cover: asString(data.cover),
+      discuss,
       draft,
       body,
       readingMinutes: Math.max(1, Math.round(words / 200)),

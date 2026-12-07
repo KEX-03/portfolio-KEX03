@@ -20,6 +20,10 @@ mood: 🙂
 # Shown on phone cards and as the link preview on LinkedIn/X/Slack. Use .jpg or .png,
 # ideally 1200x630: SVG covers fall back to the default preview image.
 
+# discuss: https://www.linkedin.com/posts/...
+# Optional. Where people can comment on this entry, usually its LinkedIn post.
+# The "Thanks for reading" box at the end links to it. Without it, it links to your profile.
+
 draft: true
 # true = only visible in `npm run dev`. Set to false to publish.
 ---

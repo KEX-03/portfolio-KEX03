@@ -2,8 +2,10 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, NavLink, useParams } from "react-router-dom";
 import ReactMarkdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { NotebookPen } from "lucide-react";
+import { Mail, NotebookPen } from "lucide-react";
+import { LinkedInIcon } from "@/components/BrandIcons";
 import { findPost, formatPostDate, JOURNAL_POSTS, type JournalPost } from "@/data/journal";
+import { SITE } from "@/data/site";
 import { AppWindow } from "@/shell/AppWindow";
 
 const ALL = "All";
@@ -72,7 +74,32 @@ function PostReader({ post }: { post: JournalPost }) {
           {post.body}
         </ReactMarkdown>
       </div>
+      <PostFooter post={post} />
     </>
+  );
+}
+
+function PostFooter({ post }: { post: JournalPost }) {
+  const subject = encodeURIComponent(`About "${post.title}"`);
+  return (
+    <footer className="journal-post-foot">
+      <h3>Thanks for reading</h3>
+      <p>
+        {post.discuss
+          ? "Join the conversation on LinkedIn, or write to me directly. I read and reply to everything."
+          : "Have a thought, a question, or a story of your own? I read and reply to everything."}
+      </p>
+      <div className="journal-post-actions">
+        <a className="btn-blue" href={post.discuss ?? SITE.linkedin} target="_blank" rel="noopener noreferrer">
+          <LinkedInIcon size={14} />
+          {post.discuss ? "Comment on LinkedIn" : "Message me on LinkedIn"}
+        </a>
+        <a className="btn-soft" href={`mailto:${SITE.email}?subject=${subject}`}>
+          <Mail size={14} strokeWidth={2} aria-hidden="true" />
+          Email me
+        </a>
+      </div>
+    </footer>
   );
 }
 

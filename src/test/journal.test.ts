@@ -53,6 +53,16 @@ describe("buildPosts", () => {
     expect(older.readingMinutes).toBe(1);
   });
 
+  it("reads an optional http(s) discuss link and rejects anything else", () => {
+    const [withLink] = buildPosts({ "/a/x.md": post("title: X\ndate: 2026-01-01\ndiscuss: https://www.linkedin.com/posts/abc") }, { dev: false });
+    expect(withLink.discuss).toBe("https://www.linkedin.com/posts/abc");
+    const [without] = buildPosts({ "/a/y.md": post("title: Y\ndate: 2026-01-01") }, { dev: false });
+    expect(without.discuss).toBeUndefined();
+    expect(() => buildPosts({ "/a/bad-link.md": post("title: Z\ndate: 2026-01-01\ndiscuss: javascript:alert(1)") }, { dev: false })).toThrow(
+      /bad-link\.md.*discuss/,
+    );
+  });
+
   it("throws a clear error for a missing title or a bad date", () => {
     expect(() => buildPosts({ "/a/no-title.md": post("date: 2026-01-01") }, { dev: false })).toThrow(/no-title\.md.*title/);
     expect(() => buildPosts({ "/a/bad-date.md": post("title: X\ndate: 4 Dec") }, { dev: false })).toThrow(/bad-date\.md.*YYYY-MM-DD/);

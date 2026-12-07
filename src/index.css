@@ -2466,6 +2466,58 @@ button {
   border-top: 0.5px solid var(--line);
 }
 
+.journal-post-foot {
+  max-width: 68ch;
+  margin: 40px auto 0;
+  padding: 22px 24px;
+  border-radius: 16px;
+  background: color-mix(in oklab, var(--text) 5%, transparent);
+  border: 0.5px solid var(--line);
+}
+
+.journal-post-foot h3 {
+  margin: 0 0 6px;
+  font-size: 17px;
+  letter-spacing: -0.01em;
+}
+
+.journal-post-foot p {
+  margin: 0 0 16px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.journal-post-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.btn-soft {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--text) 10%, transparent);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.btn-soft:hover {
+  background: color-mix(in oklab, var(--text) 18%, transparent);
+}
+
+.btn-soft:active {
+  transform: scale(0.97);
+}
+
 .journal-empty {
   display: grid;
   place-items: center;

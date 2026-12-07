@@ -4,6 +4,7 @@ date: 2026-12-04
 tags: [Projects, Problems]
 summary: Four days building a free, offline gym tracker in React Native, and the Android timer bug that taught me the most.
 mood: 💪
+discuss: https://www.linkedin.com/posts/kex03_softwareengineering-mobiledevelopment-activity-7533931588091572224-wl7_
 draft: false
 ---
 

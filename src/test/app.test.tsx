@@ -55,6 +55,15 @@ describe("routes", () => {
     expect(screen.getByRole("button", { name: "Journal" })).toBeInTheDocument();
   });
 
+  it("ends a journal entry with ways to get in touch", async () => {
+    const [post] = JOURNAL_POSTS;
+    renderAt(`/journal/${post.slug}`);
+    expect(await screen.findByRole("heading", { level: 3, name: "Thanks for reading" })).toBeInTheDocument();
+    const linkedIn = screen.getByRole("link", { name: post.discuss ? "Comment on LinkedIn" : "Message me on LinkedIn" });
+    expect(linkedIn).toHaveAttribute("href", post.discuss ?? "https://linkedin.com/in/kex03");
+    expect(screen.getByRole("link", { name: "Email me" }).getAttribute("href")).toMatch(/^mailto:viveksharma03@yahoo\.com\?subject=/);
+  });
+
   it("shows a not-found message for an unknown journal entry", async () => {
     renderAt("/journal/nope");
     expect(await screen.findByText("Couldn't find that entry")).toBeInTheDocument();
