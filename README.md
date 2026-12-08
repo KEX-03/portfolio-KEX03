@@ -119,7 +119,7 @@ The résumé is served from `public/Resume_Vivek.pdf`. Keep that exact file name
 4. Add or rename apps in [`src/shell/apps.ts`](src/shell/apps.ts), add a route in [`src/App.tsx`](src/App.tsx) and an icon in the dock.
 5. Update `SITE_URL` in [`src/lib/siteMeta.ts`](src/lib/siteMeta.ts) so link previews point to your domain.
 
-Please make it your own instead of copying it as it is. Replace all personal content and photos, and a credit link back here is appreciated.
+Please make it your own instead of copying it as it is. Replace all personal content and photos, and a credit link back here is appreciated. See [License](#license) for what you can reuse.
 
 ## Stack
 
@@ -169,3 +169,9 @@ scripts/
 ## Deployment
 
 Deployed on Vercel. Every path is rewritten to `index.html` in `vercel.json`, so routes like `/experience` work on refresh. Journal posts have their own pre-built pages with preview tags, generated during `npm run build`.
+
+## License
+
+The code is released under the [MIT License](LICENSE). You're free to use, change and share it, as long as you keep the copyright notice.
+
+The MIT License covers the code only. My personal content is not part of it: my name, photos, résumé, journal posts, and the text about my work and projects. Please replace these with your own.
