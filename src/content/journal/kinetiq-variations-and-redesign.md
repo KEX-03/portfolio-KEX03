@@ -4,6 +4,7 @@ date: 2026-12-17
 tags: [Projects, Problems]
 summary: A cable version of a dumbbell exercise turned into one rule about data, a handful of odd-looking decisions, and a new design for the whole app.
 mood: 🏋️
+discuss: https://www.linkedin.com/posts/kex03_productmanagement-buildinpublic-reactnative-ugcPost-7539188020747386880-s-pG
 draft: false
 ---
 
