@@ -4,6 +4,7 @@ date: 2026-12-23
 tags: [Projects, Ideas]
 summary: A dead phone on a Sunday showed me that Kinetiq assumes every workout is logged live, and that real life doesn't always work that way.
 mood: 🪫
+discussion: https://www.linkedin.com/posts/kex03_productmanagement-buildinpublic-reactnative-share-7541399140199546880-Mk1p
 draft: false
 ---
 
