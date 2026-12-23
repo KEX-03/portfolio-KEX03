@@ -4,7 +4,7 @@ date: 2026-12-23
 tags: [Projects, Ideas]
 summary: A dead phone on a Sunday showed me that Kinetiq assumes every workout is logged live, and that real life doesn't always work that way.
 mood: 🪫
-draft: true
+draft: false
 ---
 
 On Sunday I was about to leave for the gym when I saw my phone was out of battery. I didn't want to skip the workout or push it back, because I had somewhere to be later. So I plugged the phone in, left it at home, and trained without it.
@@ -40,7 +40,7 @@ The idea is simple: let users add a workout for a day that has already passed. P
 
 **What does "last time" mean now?** If "last time" is based on the order workouts were saved, a backdated workout would show up as the most recent one, even if it's older. It has to be based on the workout's date.
 
-**What happens to PRs?** This is the tricky one. If I add an older workout with a heavier set, does that become the PR, and does a later "PR" stop being one? Records should come from the logged sets in date order, not from the order things were typed in. The [rule from the last update](/journal/kinetiq-variations-and-redesign) still applies here: logged sets are never rewritten. Adding a past workout adds history, it doesn't change any.
+**What happens to PRs?** Records are worked out from all logged sets in date order, so if a backdated workout has the heavier lift, it gets the PR. The sets themselves never change, only which one holds the record. The [rule from the last update](/journal/kinetiq-variations-and-redesign) still applies here: logged sets are never rewritten. Adding a past workout adds history, it doesn't change any.
 
 **How do you make it quick?** If I'm entering a workout from memory, I don't want to rebuild it from scratch. Starting from a previous workout, or a routine, and adjusting the numbers would make it take a minute instead of five.
 
